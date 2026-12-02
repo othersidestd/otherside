@@ -1,0 +1,17 @@
+{
+  "input": "raw.mp4",
+  "output": "final.mp4",
+  "texts": [
+    {"t": 0.3, "dur": 2.6, "text": "Pakai suara ketik", "anim": "typewriter", "y": 0.30},
+    {"t": 3.2, "dur": 2.4, "text": "SQUEEZE", "anim": "squeeze", "y": 0.30, "size": 0.14},
+    {"t": 5.9, "dur": 2.6, "text": "DATA BOCOR 2026", "anim": "scramble", "y": 0.30, "size": 0.1},
+    {"t": 8.8, "dur": 2.4, "text": "ERROR 404", "anim": "flicker", "y": 0.30, "size": 0.12},
+    {"t": 11.4, "dur": 1.5, "text": "Follow!", "anim": "pop", "y": 0.30, "size": 0.12}
+  ],
+  "sfx": [
+    {"t": 0.0, "name": "whoosh", "gain_db": -12},
+    {"t": 3.2, "name": "low_hit", "gain_db": -9},
+    {"t": 8.6, "name": "camera_flash", "gain_db": -12},
+    {"t": 11.4, "name": "shine", "gain_db": -14}
+  ]
+}
