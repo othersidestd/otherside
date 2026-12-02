@@ -77,6 +77,20 @@ def whoosh():  # band-swept noise: transitions, scene changes
     return y * shape * 2.5
 
 
+def soft_whoosh():  # airy, dark, slow-in/slow-out pass-by: smooth transition under VO
+    d = 1.1
+    n = noise(d)
+    x = np.linspace(0, 1, len(n))
+    a = 0.015 + 0.10 * np.sin(np.pi * x) ** 2  # cutoff rises then falls; stays below ~1.5 kHz
+    y = np.empty_like(n)
+    acc = acc2 = 0.0
+    for i, v in enumerate(n):
+        acc += a[i] * (v - acc)
+        acc2 += a[i] * (acc - acc2)  # 2nd pole: no hiss on top
+        y[i] = acc2
+    return y * np.sin(np.pi * x) ** 2.5
+
+
 def metallic_riser():  # rising inharmonic tone: build-up before a reveal
     d = 2.0
     x = sum(sweep(f, f * 4, d) / (k + 1) for k, f in enumerate([220, 331, 497, 743]))
@@ -162,6 +176,7 @@ KIT = {
     "counting": counting,
     "glitch": glitch,
     "whoosh": whoosh,
+    "soft_whoosh": soft_whoosh,
     "metallic_riser": metallic_riser,
     "low_hit": low_hit,
     "camera_flash": camera_flash,

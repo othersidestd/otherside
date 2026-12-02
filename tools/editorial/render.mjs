@@ -276,25 +276,36 @@ const out = resolve(BASE, P.output || 'final.mp4');
 const A = P.audio || {};
 const inputs = ['-i', silent], parts = [], mix = [];
 let n = 1;
-if (A.voice) { inputs.push('-i', resolve(BASE, A.voice)); parts.push(`[${n}:a]aresample=48000,aformat=channel_layouts=stereo,asplit[vo][key]`); mix.push('[vo]'); n++; }
+const fmt = 'aresample=48000,aformat=channel_layouts=stereo';
+if (A.voice) { inputs.push('-i', resolve(BASE, A.voice)); parts.push(`[${n}:a]${fmt},asplit=3[vo][key][key2]`); mix.push('[vo]'); n++; }
 if (A.music) {
   inputs.push('-stream_loop', '-1', '-i', resolve(BASE, A.music));
-  parts.push(`[${n}:a]aresample=48000,aformat=channel_layouts=stereo,volume=${A.music_db ?? -18}dB,atrim=0:${TOTAL}${A.voice ? '[mu];[mu][key]sidechaincompress=threshold=0.05:ratio=6:attack=20:release=300[mus]' : '[mus]'}`);
+  parts.push(`[${n}:a]${fmt},volume=${A.music_db ?? -18}dB,atrim=0:${TOTAL}${A.voice ? '[mu];[mu][key]sidechaincompress=threshold=0.05:ratio=6:attack=20:release=300[mus]' : '[mus]'}`);
   mix.push('[mus]'); n++;
 } else if (A.voice) parts.push('[key]anullsink');
+// SFX stay a garnish: quiet defaults, ducked hard while the VO talks, and a hard ceiling on the whole SFX bus.
 const autoSfx = P.auto_sfx === false ? [] : scenes.flatMap((sc) => [
-  ...(sc.i ? [{ t: sc.start, name: 'whoosh', gain_db: -16 }] : []),
-  ...(sc.type === 'cover' && sc.stamp ? [{ t: sc.start + (sc.stamp_at ?? 1.0), name: 'low_hit', gain_db: -10 }] : []),
-  ...(sc.type === 'cards' ? (sc.cards || []).map((c, k) => ({ t: sc.start + (c.at ?? 0.1 + k * 0.55), name: 'page_flip', gain_db: -14 })) : []),
-  ...(sc.type === 'polaroid' ? [{ t: sc.start + 0.15, name: 'flash_shutter', gain_db: -18 }] : []),
+  ...(sc.i ? [{ t: sc.start - 0.45, name: 'soft_whoosh', gain_db: -20 }] : []), // centred on the cut
+  ...(sc.type === 'cover' && sc.stamp ? [{ t: sc.start + (sc.stamp_at ?? 1.0), name: 'low_hit', gain_db: -16 }] : []),
+  ...(sc.type === 'cards' ? (sc.cards || []).map((c, k) => ({ t: sc.start + (c.at ?? 0.1 + k * 0.55), name: 'page_flip', gain_db: -22 })) : []),
+  ...(sc.type === 'polaroid' ? [{ t: sc.start + 0.15, name: 'flash_shutter', gain_db: -24 }] : []),
 ]);
 const sfx = [...autoSfx, ...scenes.flatMap((sc) => (sc.sfx || []).map((s) => ({ ...s, t: sc.start + s.t })))];
+const bus = [];
 for (const s of sfx) {
-  const ms = Math.round(s.t * 1000);
+  const ms = Math.max(0, Math.round(s.t * 1000));
   inputs.push('-i', join(SFX, `${s.name}.wav`));
-  parts.push(`[${n}:a]volume=${s.gain_db ?? -12}dB,aresample=48000,aformat=channel_layouts=stereo,adelay=${ms}|${ms}[x${n}]`);
-  mix.push(`[x${n}]`); n++;
+  parts.push(`[${n}:a]volume=${(s.gain_db ?? -18) + (A.sfx_db ?? 0)}dB,${fmt},adelay=${ms}|${ms}[x${n}]`);
+  bus.push(`[x${n}]`); n++;
 }
+const ceiling = Math.pow(10, (A.sfx_ceiling_db ?? -14) / 20).toFixed(3);
+if (bus.length) {
+  parts.push(`${bus.join('')}amix=inputs=${bus.length}:normalize=0:duration=longest[sfxraw]`);
+  parts.push(A.voice
+    ? `[sfxraw][key2]sidechaincompress=threshold=0.02:ratio=10:attack=5:release=350,alimiter=limit=${ceiling}:level=false[sfx]`
+    : `[sfxraw]alimiter=limit=${ceiling}:level=false[sfx]`);
+  mix.push('[sfx]');
+} else if (A.voice) parts.push('[key2]anullsink');
 const args = ['-hide_banner', '-loglevel', 'error', '-y', ...inputs];
 if (mix.length) {
   parts.push(`${mix.join('')}amix=inputs=${mix.length}:normalize=0:duration=longest,apad,atrim=0:${TOTAL},loudnorm=I=-14:TP=-1.5:LRA=7,alimiter=limit=0.84:level=false[aout]`);

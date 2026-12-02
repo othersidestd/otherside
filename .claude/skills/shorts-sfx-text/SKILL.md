@@ -23,7 +23,8 @@ Alat di repo ini:
 |---|---|---|
 | `counting` | hitung mundur, angka/daftar naik | −12 dB |
 | `glitch` | error, salah, "plot twist", potongan kasar | −12 dB |
-| `whoosh` | transisi, ganti scene/zoom, teks masuk cepat | −12 dB |
+| `soft_whoosh` | transisi halus di bawah VO (pilihan utama), mulai ~0,45 detik sebelum potongan | −20 dB |
+| `whoosh` | transisi keras tanpa VO (montase, musik saja) | −14 dB |
 | `metallic_riser` | build-up 1–2 detik sebelum reveal | −14 dB, selesai tepat di reveal |
 | `low_hit` | kata kunci/angka besar mendarat, sesudah riser | −9 dB |
 | `camera_flash` | reveal gambar/screenshot, "lihat ini" | −12 dB |
