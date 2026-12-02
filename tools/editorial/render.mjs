@@ -285,7 +285,7 @@ if (A.music) {
 } else if (A.voice) parts.push('[key]anullsink');
 // SFX stay a garnish: quiet defaults, ducked hard while the VO talks, and a hard ceiling on the whole SFX bus.
 const autoSfx = P.auto_sfx === false ? [] : scenes.flatMap((sc) => [
-  ...(sc.i ? [{ t: sc.start - 0.7, name: 'soft_whoosh', gain_db: -32 }] : []), // centred on the cut
+  ...(sc.i ? [{ t: sc.start - 0.7, name: 'soft_whoosh', gain_db: -10 }] : []), // centred on the cut
   ...(sc.type === 'cover' && sc.stamp ? [{ t: sc.start + (sc.stamp_at ?? 1.0), name: 'low_hit', gain_db: -16 }] : []),
   ...(sc.type === 'cards' ? (sc.cards || []).map((c, k) => ({ t: sc.start + (c.at ?? 0.1 + k * 0.55), name: 'page_flip', gain_db: -22 })) : []),
   ...(sc.type === 'polaroid' ? [{ t: sc.start + 0.15, name: 'flash_shutter', gain_db: -24 }] : []),

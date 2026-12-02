@@ -23,7 +23,7 @@ Alat di repo ini:
 |---|---|---|
 | `counting` | hitung mundur, angka/daftar naik | −12 dB |
 | `glitch` | error, salah, "plot twist", potongan kasar | −12 dB |
-| `soft_whoosh` | hembusan udara samar untuk transisi di bawah VO (pilihan utama), mulai ~0,7 detik sebelum potongan | −32 dB (nyaris tak terdengar, sesuai selera user) |
+| `soft_whoosh` | hembusan udara samar untuk transisi di bawah VO (pilihan utama), mulai ~0,7 detik sebelum potongan | −10 dB (pilihan user: −32 tidak terdengar; tetap ikut ducking VO dan plafon SFX) |
 | `whoosh` | transisi keras tanpa VO (montase, musik saja) | −14 dB |
 | `metallic_riser` | build-up 1–2 detik sebelum reveal | −14 dB, selesai tepat di reveal |
 | `low_hit` | kata kunci/angka besar mendarat, sesudah riser | −9 dB |
