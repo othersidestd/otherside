@@ -1,0 +1,100 @@
+{
+  "series": "BEBAS UTANG / 2026",
+  "output": "final.mp4",
+  "archive": [
+    "foto1.jpg",
+    "foto2.jpg",
+    "foto3.jpg"
+  ],
+  "scenes": [
+    {
+      "type": "cover",
+      "dur": 4,
+      "chapter": "BEBAS UTANG",
+      "kicker": "DARI KONTEN",
+      "title": [
+        "BEBAS",
+        "UTANG"
+      ],
+      "stamp": "BUKAN MITOS!",
+      "stamp_at": 1.4,
+      "media": "foto1.jpg",
+      "sub": "bebas utang dari konten itu bukan mitos gue ngerasain"
+    },
+    {
+      "type": "serif",
+      "dur": 4.5,
+      "chapter": "DULU",
+      "title": "DULU,",
+      "subtitle": "MAU *APA-APA* . . .",
+      "scatter": [
+        "TAGIHAN",
+        "BUNGA",
+        "?",
+        "CICILAN",
+        "?"
+      ],
+      "polaroid": "foto3.jpg",
+      "polaroid_label": "DULU",
+      "tags": [
+        "PINJEM KOPERASI",
+        "PINJEM BANK"
+      ],
+      "sub": "dulu kalau mau apa-apa pasti pinjem koperasi atau pinjem bank"
+    },
+    {
+      "type": "polaroid",
+      "dur": 4.5,
+      "chapter": "BELAJAR",
+      "media": "klip1.mp4",
+      "lines": [
+        {
+          "k": "UNTUK TERUS"
+        },
+        {
+          "h": "MEMPELAJARI"
+        },
+        {
+          "k": "DUNIA PERKONTENAN"
+        },
+        {
+          "hr": "BANYAK HAL"
+        },
+        {
+          "h": "BERUBAH."
+        }
+      ],
+      "sub": "untuk terus mempelajari dunia perkontenan banyak hal yang berubah"
+    },
+    {
+      "type": "cards",
+      "dur": 4,
+      "chapter": "KUNCI",
+      "cards": [
+        {
+          "style": "black",
+          "text": "KUNCINYA"
+        },
+        {
+          "style": "red",
+          "text": "1"
+        },
+        {
+          "style": "white",
+          "text": "YAITU—"
+        },
+        {
+          "style": "black",
+          "text": "KONSISTEN.",
+          "media": "foto2.jpg"
+        }
+      ],
+      "sub": "kuncinya cuma satu yaitu konsisten"
+    }
+  ],
+  "audio": {
+    "voice": "vo.mp3",
+    "music": "bed.mp3",
+    "music_db": -18
+  }
+}

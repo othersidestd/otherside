@@ -1,0 +1,67 @@
+---
+name: editorial-style
+description: Gaya editing utama channel ini, yaitu "arsip editorial": kertas putih keabuan, foto hitam-putih, aksen merah, judul serif besar, headline grotesk tebal dengan blok merah, label mono ala dokumen, polaroid, kartu 3D, dan subtitle karaoke. Pakai untuk SEMUA permintaan edit video naratif/VO (Shorts/Reels/TikTok) kecuali user minta gaya lain, dan saat user bilang "gaya referensi", "style kita", "kayak yang biasa", "bebas utang style".
+---
+
+# Gaya Editorial Arsip
+
+Referensi: video "Bebas Utang dari Konten" (40 detik, 9:16). Render: `node tools/editorial/render.mjs project.json` (tambah `--preview` untuk cek cepat 12 fps). Kurang lebih 5 detik render per 1 detik video.
+
+## DNA gaya (jangan dilanggar)
+
+- **Palet**: kertas `#EDEDEA` (vignette dan grain halus), tinta `#121212`, merah `#FA381E`. Tidak ada warna lain. Semua foto/video hitam-putih kontras tinggi.
+- **Tipografi**:
+  - Serif Playfair Display Black untuk judul emosional/masa lalu (cover, "DULU,").
+  - Grotesk Archivo Black huruf kapital, tracking rapat, untuk poin/masa kini.
+  - Mono JetBrains untuk label kecil (kicker, header, caption).
+  - Inter Bold untuk subtitle.
+- **Header tetap**: `N°01 — BAB` di kiri dan `SERIES / TAHUN` di kanan, garis tipis, garis merah progres scene.
+- **Subtitle karaoke**: kotak putih di bawah, maksimal 4 kata. Kata yang sedang diucapkan merah, yang sudah lewat hitam, yang belum abu-abu. Potongan tidak menyeberang ke scene lain.
+- **Aksen merah**: kata kunci di judul (`*kata*`), blok merah di belakang satu baris headline, tag merah miring, stempel serif dilingkari spidol, tanda X coretan.
+- **Gerak**:
+  - Teks naik dari blur, polaroid jatuh dengan rotasi kecil, kartu 3D flip satu per satu.
+  - Kamera push-in pelan 4,5% per scene, kartu dan foto blur melayang di latar.
+  - Ganti scene dengan hard cut plus whoosh pelan.
+- **Audio**: VO jelas di depan, musik latar ditekan otomatis saat VO bicara, SFX tipis (whoosh, low_hit di stempel, page_flip di kartu, shutter di polaroid). Master −14 LUFS, puncak −1 dBTP.
+
+## Struktur cerita (seperti referensi)
+
+1. **Cover**: judul serif 2 baris, foto subjek di bawah, stempel penegas ("BUKAN MITOS!").
+2. **Dulu/masalah**: scene `serif`, kata-kata masalah bertebaran samar, tag merah satu per satu, properti cutout.
+3. **Titik balik dan proses**: beberapa scene `polaroid` (satu kalimat VO per scene, foto arsip berbeda).
+4. **Kunci**: scene `cards` ("KUNCINYA / 1 / YAITU— / JAWABAN").
+5. **Penutup**: `polaroid` dengan headline penutup dan CTA.
+
+Satu scene untuk satu kalimat VO, sekitar 3–5 detik.
+
+## project.json
+
+```json
+{
+  "series": "BEBAS UTANG / 2026",
+  "output": "final.mp4",
+  "audio": {"voice": "vo.mp3", "music": "bed.mp3", "music_db": -18},
+  "archive": ["foto1.jpg", "foto2.jpg"],
+  "scenes": [ ... ]
+}
+```
+`archive` = foto yang ikut melayang blur di latar. Path relatif ke file JSON. Media boleh .jpg/.png/.mp4.
+
+Tipe scene (semua punya `dur`, `chapter`, `sub`, dan opsional `sub_words: [["kata", detik], ...]` untuk timing persis serta `sfx: [{"t", "name", "gain_db"}]`):
+
+| type | field |
+|---|---|
+| `cover` | `kicker`, `title: ["BARIS1","BARIS2"]`, `media`, `stamp`, `stamp_at` |
+| `serif` | `title`, `subtitle` (pakai `*merah*`), `scatter: [kata samar]`, `media` (PNG cutout, menempel ke bawah), `polaroid`, `polaroid_label`, `tags: [tag merah]` |
+| `polaroid` | `lines: [{"k": kicker mono}, {"h": headline}, {"hr": headline blok merah}]` (opsional `at` per baris), `media`, `caption`, `label` |
+| `cards` | `cards: [{"style": "black/red/white", "text", "media", "meta", "at"}]`, maksimal 4 kartu |
+
+Contoh lengkap: `examples/editorial_project.json`.
+
+## Alur kerja
+
+1. Minta atau terima: VO (atau naskah), foto/klip subjek, PNG cutout opsional, dan musik.
+2. Pecah VO jadi kalimat, satu kalimat untuk satu scene. Pilih tipe scene mengikuti struktur di atas. Tulis headline sebagai ringkasan 1–3 kata dari kalimat itu, bukan salinan VO.
+3. Kalau ada VO, ukur durasi tiap kalimat (`silencedetect` atau transkrip) lalu isi `dur` dan `sub_words` supaya karaoke pas.
+4. Render `--preview`, cek frame (subtitle tidak menutupi wajah atau teks, tidak ada teks terpotong), lalu render final.
+5. QC dengan Kinocut (`video_info`, cek loudness), lalu minta user review sebelum upload.
