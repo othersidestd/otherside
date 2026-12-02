@@ -291,7 +291,7 @@ for (const s of sfx) {
 }
 const args = ['-hide_banner', '-loglevel', 'error', '-y', ...inputs];
 if (mix.length) {
-  parts.push(`${mix.join('')}amix=inputs=${mix.length}:normalize=0:duration=longest,apad,atrim=0:${TOTAL},loudnorm=I=-14:TP=-1:LRA=7,alimiter=limit=0.89:level=false[aout]`);
+  parts.push(`${mix.join('')}amix=inputs=${mix.length}:normalize=0:duration=longest,apad,atrim=0:${TOTAL},loudnorm=I=-14:TP=-1.5:LRA=7,alimiter=limit=0.84:level=false[aout]`);
   args.push('-filter_complex', parts.join(';'), '-map', '0:v', '-map', '[aout]', '-c:a', 'aac', '-b:a', '192k');
 } else args.push('-map', '0:v');
 args.push('-c:v', 'copy', '-movflags', '+faststart', '-t', String(TOTAL), out);
