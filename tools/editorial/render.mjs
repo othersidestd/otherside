@@ -41,16 +41,21 @@ const SUBS = scenes.flatMap(words);
 
 // ---------- scene markup ----------
 const d = (sc, off) => `animation-delay:${(sc.start + off).toFixed(3)}s`;
-const media = (p, cls = '') => !p ? '' : isVideo(p)
-  ? `<video class="${cls}" src="${url(p)}" muted playsinline preload="auto"></video>`
-  : `<img class="${cls}" src="${url(p)}">`;
+// files named *.color.* keep their color (red accents in illustrations); everything else goes B&W
+function media(p, cls = '') {
+  if (!p) return '';
+  if (/\.color\./.test(p)) cls = cls.replace('bw', 'keep');
+  return isVideo(p)
+    ? `<video class="${cls}" src="${url(p)}" muted playsinline preload="auto"></video>`
+    : `<img class="${cls}" src="${url(p)}">`;
+}
 
 function floaters(sc, n = 9, seed = sc.i * 7 + 3) {
   let r = seed;
   const rnd = () => ((r = (r * 9301 + 49297) % 233280) / 233280);
   const kinds = ['k', 'r', 'w', 'w', 'k', 'p'];
   return Array.from({ length: n }, (_, j) => {
-    const x = rnd() * 1000 - 100, y = rnd() * 1800, rot = rnd() * 60 - 30;
+    const x = rnd() * 1000 - 100, y = 560 + rnd() * 1250, rot = rnd() * 60 - 30;
     const z = rnd(), blur = (z * 6).toFixed(1), sz = 120 + z * 200;
     const kind = kinds[Math.floor(rnd() * kinds.length)];
     const img = kind === 'p' && P.archive?.length ? `background-image:url(${url(P.archive[j % P.archive.length])})` : '';
@@ -64,20 +69,20 @@ const X = (x, y, s = 1) => `<svg class="xm" style="left:${x}px;top:${y}px;transf
 const SCENE = {
   cover: (sc) => `
     <div class="kicker-serif rise" style="${d(sc, 0.25)}">${esc(sc.kicker)}</div>
-    <h1 class="serif-xl">${(sc.title || []).map((l, k) => `<span class="rise" style="${d(sc, 0.05 + k * 0.12)}">${rich(l)}</span>`).join('')}</h1>
+    <h1 class="serif-xl" style="${sc.title_size ? `font-size:${sc.title_size}px` : ''}">${(sc.title || []).map((l, k) => `<span class="rise" style="${d(sc, 0.05 + k * 0.12)}">${rich(l)}</span>`).join('')}</h1>
     ${X(760, 360)}${X(180, 640, 0.7)}${X(820, 880, 0.8)}
     <div class="cover-photo zoomin" style="${d(sc, 0)}">${media(sc.media, 'bw')}<div class="halftone"></div></div>
-    ${sc.stamp ? `<div class="stamp" style="${d(sc, sc.stamp_at ?? 1.0)}"><span>${esc(sc.stamp)}</span>
+    ${sc.stamp ? `<div class="stamp" style="${d(sc, sc.stamp_at ?? 1.0)}${sc.stamp_y ? `;top:${sc.stamp_y}px` : ''}"><span>${esc(sc.stamp)}</span>
       <svg viewBox="0 0 1000 200" preserveAspectRatio="none"><ellipse cx="500" cy="100" rx="490" ry="80" pathLength="1" style="${d(sc, (sc.stamp_at ?? 1.0) + 0.1)}"/></svg></div>` : ''}`,
 
   serif: (sc) => `
-    <h1 class="serif-l rise" style="${d(sc, 0.05)}">${rich(sc.title)}</h1>
+    <h1 class="serif-l rise" style="${d(sc, 0.05)}${sc.title_size ? `;font-size:${sc.title_size}px` : ''}">${rich(sc.title)}</h1>
     <div class="serif-sub rise" style="${d(sc, 0.5)}">${rich(sc.subtitle)}</div>
     ${(sc.scatter || []).map((w, k) => `<div class="scatter" style="left:${(k * 337) % 820 + 60}px;top:${(k * 211) % 900 + 300}px;--rot:${(k * 23) % 40 - 20}deg;${d(sc, 0.2 + k * 0.08)}">${esc(w)}</div>`).join('')}
     ${X(820, 300)}${X(700, 520, 0.6)}
     ${sc.media ? `<div class="serif-media rise-big" style="${d(sc, 0.3)}">${media(sc.media, 'bw')}</div>` : ''}
     ${sc.polaroid ? `<div class="mini-polaroid drop" style="${d(sc, 0.8)}">${media(sc.polaroid, 'bw')}<span>${esc(sc.polaroid_label || '')}</span></div>` : ''}
-    ${(sc.tags || []).map((tg, k) => `<div class="redtag drop" style="top:${720 + k * 140}px;left:${520 + k * 60}px;--rot:${k % 2 ? 4 : -3}deg;${d(sc, 1.2 + k * 0.6)}">${esc(tg)}</div>`).join('')}`,
+    ${(sc.tags || []).map((tg, k) => `<div class="redtag drop" style="top:${720 + k * 140}px;left:${520 - k * 60}px;--rot:${k % 2 ? 4 : -3}deg;${d(sc, tg.at ?? 1.2 + k * 0.6)}">${esc(tg.text ?? tg)}</div>`).join('')}`,
 
   polaroid: (sc) => `
     ${floaters(sc)}
@@ -98,7 +103,7 @@ const SCENE = {
       <div class="card3d card-${c.style || 'white'}" style="top:${260 + k * 300}px;${d(sc, (c.at ?? 0.1 + k * 0.55))}">
         ${c.media ? `<div class="card-media">${media(c.media, 'bw')}</div>` : ''}
         <div class="card-meta">${esc(c.meta || P.series || '')}</div>
-        <div class="card-text ${/^\d+$/.test(c.text) ? 'num' : ''}">${esc(c.text)}</div><div class="dots">●●●</div>
+        <div class="card-text ${c.big || /^\d+$/.test(c.text) ? 'num' : ''}">${esc(c.text)}</div><div class="dots">●●●</div>
       </div>`).join('')}</div>`,
 };
 
@@ -144,7 +149,8 @@ header .hl-l::after{content:"";position:absolute;left:0;bottom:-16px;height:4px;
 @keyframes wipe{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
 .boxin{animation-name:boxin;animation-duration:.35s;transform-origin:left}
 @keyframes boxin{from{transform:scaleX(0)}to{transform:scaleX(1)}}
-img.bw,video.bw{width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.15) brightness(.95)}
+img.bw,video.bw,img.keep,video.keep{width:100%;height:100%;object-fit:cover}
+img.bw,video.bw{filter:grayscale(1) contrast(1.15) brightness(.95)}
 /* cover */
 .kicker-serif{position:absolute;top:250px;width:100%;text-align:center;font:700 44px Serif;letter-spacing:.32em;color:var(--ink)}
 .serif-xl{position:absolute;top:310px;width:100%;text-align:center;font:900 250px/0.86 Serif;color:var(--ink);letter-spacing:-.01em}
@@ -152,7 +158,7 @@ img.bw,video.bw{width:100%;height:100%;object-fit:cover;filter:grayscale(1) cont
 .cover-photo{position:absolute;left:0;right:0;bottom:0;height:1150px;
   -webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 18%,#000 70%,transparent 100%)}
 .halftone{position:absolute;inset:0;mix-blend-mode:screen;opacity:.35;background:radial-gradient(circle,#fff 1.4px,transparent 1.6px) 0 0/9px 9px}
-.stamp{position:absolute;left:40px;right:40px;top:1380px;text-align:center;animation-name:stampIn;animation-duration:.35s}
+.stamp{position:absolute;z-index:5;left:40px;right:40px;top:1380px;text-align:center;animation-name:stampIn;animation-duration:.35s}
 .stamp span{font:900 118px Serif;color:var(--red);letter-spacing:-.01em}
 .stamp svg{position:absolute;left:-10px;right:-10px;top:-20px;width:calc(100% + 20px);height:200px;overflow:visible}
 .stamp ellipse{fill:none;stroke:var(--red);stroke-width:7;stroke-dasharray:1;stroke-dashoffset:1;animation-name:draw;animation-duration:.6s}

@@ -1,0 +1,788 @@
+{
+  "series": "DARK PSYCHOLOGY / 2026",
+  "output": "mum_effect.mp4",
+  "audio": {
+    "voice": "vo.mp3",
+    "music": "bed.wav",
+    "music_db": -20
+  },
+  "archive": [
+    "bomb.color.png",
+    "people.color.png",
+    "envelope.color.png",
+    "sugar.png",
+    "flames.color.png"
+  ],
+  "scenes": [
+    {
+      "type": "cover",
+      "chapter": "THE MUM EFFECT",
+      "kicker": "DARK PSYCHOLOGY",
+      "title": [
+        "THE MUM",
+        "*EFFECT*"
+      ],
+      "title_size": 200,
+      "media": "cover.color.png",
+      "stamp": "SILENT KILLER",
+      "stamp_y": 1010,
+      "stamp_at": 0.68,
+      "dur": 5.06,
+      "sub_words": [
+        [
+          "There",
+          0.04
+        ],
+        [
+          "is",
+          0.4
+        ],
+        [
+          "a",
+          0.606
+        ],
+        [
+          "silent",
+          0.76
+        ],
+        [
+          "killer",
+          1.171
+        ],
+        [
+          "in",
+          1.582
+        ],
+        [
+          "relationships",
+          1.788
+        ],
+        [
+          "and",
+          2.559
+        ],
+        [
+          "workplaces",
+          2.816
+        ],
+        [
+          "called",
+          3.433
+        ],
+        [
+          "the",
+          3.845
+        ],
+        [
+          "Mum",
+          4.102
+        ],
+        [
+          "Effect.",
+          4.359
+        ]
+      ]
+    },
+    {
+      "type": "serif",
+      "chapter": "SILENCE",
+      "title": "SILENCE,",
+      "title_size": 190,
+      "subtitle": "TO AVOID *CONFLICT* . . .",
+      "scatter": [
+        "BAD NEWS",
+        "?",
+        "FEEDBACK",
+        "TRUTH",
+        "?",
+        "CONFLICT"
+      ],
+      "media": "envelope.color.png",
+      "polaroid": "cover.color.png",
+      "polaroid_label": "MUM",
+      "tags": [
+        {
+          "text": "BAD NEWS",
+          "at": 1.94
+        },
+        {
+          "text": "HARD TRUTHS",
+          "at": 2.64
+        }
+      ],
+      "dur": 6.88,
+      "sub_words": [
+        [
+          "It",
+          0.29
+        ],
+        [
+          "happens",
+          0.477
+        ],
+        [
+          "when",
+          0.898
+        ],
+        [
+          "people",
+          1.178
+        ],
+        [
+          "withhold",
+          1.552
+        ],
+        [
+          "bad",
+          2.019
+        ],
+        [
+          "news",
+          2.253
+        ],
+        [
+          "or",
+          2.534
+        ],
+        [
+          "uncomfortable",
+          2.721
+        ],
+        [
+          "truths",
+          3.422
+        ],
+        [
+          "just",
+          3.796
+        ],
+        [
+          "to",
+          4.076
+        ],
+        [
+          "avoid",
+          4.263
+        ],
+        [
+          "conflict",
+          4.59
+        ],
+        [
+          "or",
+          5.058
+        ],
+        [
+          "protect",
+          5.245
+        ],
+        [
+          "someone's",
+          5.665
+        ],
+        [
+          "feelings.",
+          6.133
+        ]
+      ]
+    },
+    {
+      "type": "polaroid",
+      "chapter": "TIME BOMB",
+      "media": "bomb.color.png",
+      "caption": "EXHIBIT / 2026 — 03",
+      "label": "WARNING",
+      "lines": [
+        {
+          "k": "YOU THINK YOU'RE",
+          "at": 0.39
+        },
+        {
+          "h": "BEING POLITE",
+          "at": 1.01
+        },
+        {
+          "k": "BUT YOU'RE CREATING",
+          "at": 1.81
+        },
+        {
+          "hr": "A TIME BOMB.",
+          "at": 3.18
+        }
+      ],
+      "sfx": [
+        {
+          "t": 3.38,
+          "name": "counting",
+          "gain_db": -16
+        }
+      ],
+      "dur": 4.65,
+      "sub_words": [
+        [
+          "You",
+          0.28
+        ],
+        [
+          "think",
+          0.468
+        ],
+        [
+          "you're",
+          0.732
+        ],
+        [
+          "being",
+          0.995
+        ],
+        [
+          "polite,",
+          1.259
+        ],
+        [
+          "but",
+          1.89
+        ],
+        [
+          "you're",
+          2.102
+        ],
+        [
+          "actually",
+          2.4
+        ],
+        [
+          "creating",
+          2.825
+        ],
+        [
+          "a",
+          3.25
+        ],
+        [
+          "ticking",
+          3.377
+        ],
+        [
+          "time",
+          3.76
+        ],
+        [
+          "bomb.",
+          4.015
+        ]
+      ]
+    },
+    {
+      "type": "serif",
+      "chapter": "THE THEATER",
+      "title": "SMOKE,",
+      "subtitle": "IN A *CROWDED* THEATER",
+      "scatter": [
+        "SHH",
+        "?",
+        "QUIET",
+        "MOVIE",
+        "…"
+      ],
+      "media": "theater.png",
+      "tags": [
+        {
+          "text": "STAY QUIET",
+          "at": 2.51
+        },
+        {
+          "text": "DON'T RUIN THE MOVIE",
+          "at": 4.32
+        }
+      ],
+      "dur": 5.43,
+      "sub_words": [
+        [
+          "Imagine",
+          0.38
+        ],
+        [
+          "smelling",
+          0.735
+        ],
+        [
+          "smoke",
+          1.129
+        ],
+        [
+          "in",
+          1.405
+        ],
+        [
+          "a",
+          1.562
+        ],
+        [
+          "crowded",
+          1.681
+        ],
+        [
+          "theater",
+          2.035
+        ],
+        [
+          "and",
+          2.39
+        ],
+        [
+          "staying",
+          2.587
+        ],
+        [
+          "quiet",
+          2.942
+        ],
+        [
+          "because",
+          3.218
+        ],
+        [
+          "you",
+          3.573
+        ],
+        [
+          "don't",
+          3.77
+        ],
+        [
+          "want",
+          4.006
+        ],
+        [
+          "to",
+          4.243
+        ],
+        [
+          "ruin",
+          4.4
+        ],
+        [
+          "the",
+          4.637
+        ],
+        [
+          "movie.",
+          4.834
+        ]
+      ]
+    },
+    {
+      "type": "polaroid",
+      "chapter": "TOO LATE",
+      "media": "flames.color.png",
+      "caption": "EXHIBIT / 2026 — 05",
+      "label": "ESCAPE",
+      "lines": [
+        {
+          "k": "BY THE TIME EVERYONE SEES",
+          "at": 0.23
+        },
+        {
+          "h": "THE FLAMES,",
+          "at": 1.53
+        },
+        {
+          "hr": "IT'S TOO LATE.",
+          "at": 2.6
+        }
+      ],
+      "sfx": [
+        {
+          "t": 2.85,
+          "name": "low_hit",
+          "gain_db": -10
+        }
+      ],
+      "dur": 3.98,
+      "sub_words": [
+        [
+          "By",
+          0.31
+        ],
+        [
+          "the",
+          0.473
+        ],
+        [
+          "time",
+          0.676
+        ],
+        [
+          "everyone",
+          0.92
+        ],
+        [
+          "sees",
+          1.327
+        ],
+        [
+          "the",
+          1.571
+        ],
+        [
+          "flames,",
+          1.775
+        ],
+        [
+          "it's",
+          2.41
+        ],
+        [
+          "too",
+          2.63
+        ],
+        [
+          "late",
+          2.849
+        ],
+        [
+          "to",
+          3.113
+        ],
+        [
+          "escape.",
+          3.289
+        ]
+      ]
+    },
+    {
+      "type": "cards",
+      "chapter": "REAL CARE",
+      "cards": [
+        {
+          "style": "black",
+          "text": "REAL CARE",
+          "at": 0.27
+        },
+        {
+          "style": "red",
+          "text": "≠",
+          "big": true,
+          "meta": "ISN'T",
+          "at": 0.78
+        },
+        {
+          "style": "white",
+          "text": "THE PEACE",
+          "meta": "KEEPING",
+          "at": 1.03
+        },
+        {
+          "style": "black",
+          "text": "THE TRUTH.",
+          "meta": "AT THE EXPENSE OF",
+          "at": 2.85
+        }
+      ],
+      "dur": 3.68,
+      "sub_words": [
+        [
+          "Real",
+          0.35
+        ],
+        [
+          "care",
+          0.605
+        ],
+        [
+          "isn't",
+          0.86
+        ],
+        [
+          "keeping",
+          1.114
+        ],
+        [
+          "the",
+          1.497
+        ],
+        [
+          "peace",
+          1.709
+        ],
+        [
+          "at",
+          2.006
+        ],
+        [
+          "the",
+          2.176
+        ],
+        [
+          "expense",
+          2.388
+        ],
+        [
+          "of",
+          2.771
+        ],
+        [
+          "the",
+          2.94
+        ],
+        [
+          "truth.",
+          3.153
+        ]
+      ]
+    },
+    {
+      "type": "polaroid",
+      "chapter": "THE PEOPLE",
+      "media": "people.color.png",
+      "caption": "EXHIBIT / 2026 — 07",
+      "label": "FEEDBACK",
+      "lines": [
+        {
+          "k": "YOUR PARTNER. YOUR TEAM.",
+          "at": 1.19
+        },
+        {
+          "k": "YOUR FRIENDS.",
+          "at": 2.42
+        },
+        {
+          "h": "SILENCE",
+          "at": 3.27
+        },
+        {
+          "hr": "DOESN'T PROTECT",
+          "at": 4.66
+        },
+        {
+          "h": "THEM.",
+          "at": 5.2
+        }
+      ],
+      "dur": 5.79,
+      "sub_words": [
+        [
+          "Whether",
+          0.23
+        ],
+        [
+          "it's",
+          0.589
+        ],
+        [
+          "with",
+          0.788
+        ],
+        [
+          "your",
+          1.027
+        ],
+        [
+          "partner,",
+          1.266
+        ],
+        [
+          "your",
+          1.625
+        ],
+        [
+          "team,",
+          1.864
+        ],
+        [
+          "or",
+          2.103
+        ],
+        [
+          "your",
+          2.262
+        ],
+        [
+          "friends,",
+          2.501
+        ],
+        [
+          "withholding",
+          3.35
+        ],
+        [
+          "hard",
+          3.9
+        ],
+        [
+          "feedback",
+          4.154
+        ],
+        [
+          "doesn't",
+          4.577
+        ],
+        [
+          "protect",
+          4.915
+        ],
+        [
+          "them",
+          5.296
+        ]
+      ]
+    },
+    {
+      "type": "serif",
+      "chapter": "GROWTH",
+      "title": "ROBBED,",
+      "title_size": 200,
+      "subtitle": "OF THE CHANCE TO *GROW*",
+      "scatter": [
+        "GROW",
+        "?",
+        "LEARN"
+      ],
+      "media": "sprout.png",
+      "sfx": [
+        {
+          "t": 0.4,
+          "name": "low_hit",
+          "gain_db": -12
+        }
+      ],
+      "dur": 2.28,
+      "sub_words": [
+        [
+          "it",
+          0.24
+        ],
+        [
+          "robs",
+          0.402
+        ],
+        [
+          "them",
+          0.645
+        ],
+        [
+          "of",
+          0.887
+        ],
+        [
+          "the",
+          1.049
+        ],
+        [
+          "chance",
+          1.252
+        ],
+        [
+          "to",
+          1.575
+        ],
+        [
+          "grow.",
+          1.737
+        ]
+      ]
+    },
+    {
+      "type": "cards",
+      "chapter": "THE TRUTH",
+      "cards": [
+        {
+          "style": "black",
+          "text": "STOP",
+          "at": 0.21
+        },
+        {
+          "style": "red",
+          "text": "SUGARCOATING",
+          "at": 0.55
+        },
+        {
+          "style": "white",
+          "text": "THE TRUTH",
+          "meta": "SPEAK",
+          "at": 2.36
+        },
+        {
+          "style": "black",
+          "text": "WITH EMPATHY.",
+          "at": 3.34
+        }
+      ],
+      "sfx": [
+        {
+          "t": 4.68,
+          "name": "low_hit",
+          "gain_db": -12
+        }
+      ],
+      "dur": 7.55,
+      "sub_words": [
+        [
+          "Stop",
+          0.29
+        ],
+        [
+          "sugarcoating",
+          0.633
+        ],
+        [
+          "reality.",
+          1.435
+        ],
+        [
+          "Speak",
+          2.44
+        ],
+        [
+          "the",
+          2.747
+        ],
+        [
+          "truth",
+          2.967
+        ],
+        [
+          "with",
+          3.274
+        ],
+        [
+          "empathy",
+          3.538
+        ],
+        [
+          "before",
+          3.933
+        ],
+        [
+          "silence",
+          4.284
+        ],
+        [
+          "destroys",
+          4.68
+        ],
+        [
+          "what",
+          5.119
+        ],
+        [
+          "you're",
+          5.382
+        ],
+        [
+          "trying",
+          5.69
+        ],
+        [
+          "to",
+          6.041
+        ],
+        [
+          "save.",
+          6.217
+        ]
+      ]
+    }
+  ]
+}

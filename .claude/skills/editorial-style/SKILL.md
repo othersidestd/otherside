@@ -51,17 +51,21 @@ Tipe scene (semua punya `dur`, `chapter`, `sub`, dan opsional `sub_words: [["kat
 
 | type | field |
 |---|---|
-| `cover` | `kicker`, `title: ["BARIS1","BARIS2"]`, `media`, `stamp`, `stamp_at` |
-| `serif` | `title`, `subtitle` (pakai `*merah*`), `scatter: [kata samar]`, `media` (PNG cutout, menempel ke bawah), `polaroid`, `polaroid_label`, `tags: [tag merah]` |
+| `cover` | `kicker`, `title: ["BARIS1","BARIS2"]`, `title_size` (px, default 250), `media`, `stamp`, `stamp_at`, `stamp_y` (px) |
+| `serif` | `title`, `title_size` (px, default 230), `subtitle` (pakai `*merah*`), `scatter: [kata samar]`, `media` (PNG cutout, menempel ke bawah), `polaroid`, `polaroid_label`, `tags: ["teks" atau {"text", "at"}]` |
 | `polaroid` | `lines: [{"k": kicker mono}, {"h": headline}, {"hr": headline blok merah}]` (opsional `at` per baris), `media`, `caption`, `label` |
-| `cards` | `cards: [{"style": "black/red/white", "text", "media", "meta", "at"}]`, maksimal 4 kartu |
+| `cards` | `cards: [{"style": "black/red/white", "text", "big", "media", "meta", "at"}]`, maksimal 4 kartu. Teks kartu maksimal ~13 karakter; sisanya taruh di `meta`. |
 
-Contoh lengkap: `examples/editorial_project.json`.
+Contoh lengkap: `examples/editorial_project.json`. Contoh nyata dengan timing dari VO dan ilustrasi buatan sendiri: `projects/mum-effect/` (`build.py` + `props.mjs`).
+
+Media bernama `*.color.*` (misalnya `bom.color.png`) tetap berwarna, karena di situ aksen merahnya. Media lain otomatis dibuat hitam-putih.
+
+**Tanpa foto?** Gambar ilustrasi SVG sendiri sesuai isi naskah (siluet, objek simbolik, latar foto gelap dengan spotlight dan grain, aksen merah hanya di 1 elemen), seperti `projects/mum-effect/props.mjs`.
 
 ## Alur kerja
 
 1. Minta atau terima: VO (atau naskah), foto/klip subjek, PNG cutout opsional, dan musik.
 2. Pecah VO jadi kalimat, satu kalimat untuk satu scene. Pilih tipe scene mengikuti struktur di atas. Tulis headline sebagai ringkasan 1–3 kata dari kalimat itu, bukan salinan VO.
-3. Kalau ada VO, ukur durasi tiap kalimat (`silencedetect` atau transkrip) lalu isi `dur` dan `sub_words` supaya karaoke pas.
+3. Kalau ada VO, jalankan `ffmpeg -af silencedetect=n=-35dB:d=0.18` untuk mencari jeda, cocokkan tiap potongan bicara dengan kalimat/klausa naskah, lalu bagi waktu kata menurut panjangnya (lihat `projects/mum-effect/build.py`). Potong scene di tengah jeda, dan atur `at` tiap elemen ke waktu kata kuncinya diucapkan.
 4. Render `--preview`, cek frame (subtitle tidak menutupi wajah atau teks, tidak ada teks terpotong), lalu render final.
 5. QC dengan Kinocut (`video_info`, cek loudness), lalu minta user review sebelum upload.
