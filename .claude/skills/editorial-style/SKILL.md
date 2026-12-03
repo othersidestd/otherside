@@ -21,8 +21,8 @@ Referensi: video "Bebas Utang dari Konten" (40 detik, 9:16). Render: `node tools
 - **Gerak**:
   - Teks naik dari blur, polaroid jatuh dengan rotasi kecil, kartu 3D flip satu per satu.
   - Kamera push-in pelan 4,5% per scene, kartu dan foto blur melayang di latar.
-  - Ganti scene dengan hard cut plus whoosh pelan.
-- **Audio**: VO selalu nomor satu. Musik dan SFX otomatis ditekan saat VO bicara (target: rata-rata ≥15 dB di bawah VO). Semua SFX dibatasi plafon −14 dBFS. Transisi pakai `soft_whoosh`, yang gelap dan halus, berpusat di titik potong. **Jangan** pakai `whoosh` lama yang kasar untuk video ber-VO. Atur lewat `audio.sfx_db` (geser semua SFX, misalnya −4) dan `audio.sfx_ceiling_db`. Master −14 LUFS, puncak −1 dBTP.
+  - Ganti scene dengan hard cut **tanpa whoosh** (user tidak suka whoosh apa pun).
+- **Audio**: VO selalu nomor satu. Musik dan SFX otomatis ditekan saat VO bicara (target: rata-rata ≥15 dB di bawah VO). Semua SFX dibatasi plafon −14 dBFS. **Jangan pakai whoosh/soft_whoosh sama sekali.** SFX otomatis menempel ke elemen yang muncul: `pop` saat judul serif/tag merah/blok merah muncul, `camera_flash` saat polaroid jatuh, `page_flip` tiap kartu, `low_hit` di stempel (−12 sampai −16 dB). Atur lewat `audio.sfx_db` (geser semua SFX, misalnya −4) dan `audio.sfx_ceiling_db`. Master −14 LUFS, puncak −1 dBTP.
 
 ## Struktur cerita (seperti referensi)
 

@@ -23,8 +23,7 @@ Alat di repo ini:
 |---|---|---|
 | `counting` | hitung mundur, angka/daftar naik | −12 dB |
 | `glitch` | error, salah, "plot twist", potongan kasar | −12 dB |
-| `soft_whoosh` | hembusan udara samar untuk transisi di bawah VO (pilihan utama), mulai ~0,7 detik sebelum potongan | −10 dB (pilihan user: −32 tidak terdengar; tetap ikut ducking VO dan plafon SFX) |
-| `whoosh` | transisi keras tanpa VO (montase, musik saja) | −14 dB |
+| `whoosh` | **hindari**: user tidak suka whoosh. Untuk transisi pakai `pop`/`page_flip`/`camera_flash` di elemen yang muncul | — |
 | `metallic_riser` | build-up 1–2 detik sebelum reveal | −14 dB, selesai tepat di reveal |
 | `low_hit` | kata kunci/angka besar mendarat, sesudah riser | −9 dB |
 | `camera_flash` | reveal gambar/screenshot, "lihat ini" | −12 dB |
@@ -52,7 +51,7 @@ Matikan suara pasangan dengan `"sfx": false` kalau momen itu sudah punya SFX lai
 ```json
 {"input": "raw.mp4", "output": "final.mp4",
  "texts": [{"t": 0.3, "dur": 2.5, "text": "3 KESALAHAN", "anim": "squeeze", "y": 0.3, "size": 0.12}],
- "sfx":   [{"t": 0.0, "name": "whoosh", "gain_db": -12}]}
+ "sfx":   [{"t": 0.0, "name": "pop", "gain_db": -12}]}
 ```
 `t`/`dur` dalam detik, `y` = posisi tengah teks (0 atas sampai 1 bawah), `size` = tinggi huruf relatif lebar video. Path relatif terhadap lokasi file JSON.
 

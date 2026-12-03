@@ -285,10 +285,13 @@ if (A.music) {
 } else if (A.voice) parts.push('[key]anullsink');
 // SFX stay a garnish: quiet defaults, ducked hard while the VO talks, and a hard ceiling on the whole SFX bus.
 const autoSfx = P.auto_sfx === false ? [] : scenes.flatMap((sc) => [
-  ...(sc.i ? [{ t: sc.start - 0.7, name: 'soft_whoosh', gain_db: -10 }] : []), // centred on the cut
+  // no whoosh on cuts (user: too ugly); each visual pop-out gets its own kit sound instead
   ...(sc.type === 'cover' && sc.stamp ? [{ t: sc.start + (sc.stamp_at ?? 1.0), name: 'low_hit', gain_db: -16 }] : []),
-  ...(sc.type === 'cards' ? (sc.cards || []).map((c, k) => ({ t: sc.start + (c.at ?? 0.1 + k * 0.55), name: 'page_flip', gain_db: -22 })) : []),
-  ...(sc.type === 'polaroid' ? [{ t: sc.start + 0.15, name: 'flash_shutter', gain_db: -24 }] : []),
+  ...(sc.type === 'serif' ? [{ t: sc.start + 0.05, name: 'pop', gain_db: -12 },
+    ...(sc.tags || []).map((tg, k) => ({ t: sc.start + (tg.at ?? 1.2 + k * 0.6), name: 'pop', gain_db: -12 }))] : []),
+  ...(sc.type === 'polaroid' ? [{ t: sc.start + 0.15, name: 'camera_flash', gain_db: -14 },
+    ...(sc.lines || []).flatMap((ln, k) => ln.hr ? [{ t: sc.start + (ln.at ?? 0.1 + k * 0.45), name: 'pop', gain_db: -12 }] : [])] : []),
+  ...(sc.type === 'cards' ? (sc.cards || []).map((c, k) => ({ t: sc.start + (c.at ?? 0.1 + k * 0.55), name: 'page_flip', gain_db: -14 })) : []),
 ]);
 const sfx = [...autoSfx, ...scenes.flatMap((sc) => (sc.sfx || []).map((s) => ({ ...s, t: sc.start + s.t })))];
 const bus = [];
