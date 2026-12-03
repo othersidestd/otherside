@@ -73,7 +73,7 @@ const SCENE = {
     <h1 class="serif-xl" style="${sc.title_size ? `font-size:${sc.title_size}px` : ''}">${(sc.title || []).map((l, k) => `<span class="rise" style="${d(sc, 0.05 + k * 0.12)}">${rich(l)}</span>`).join('')}</h1>
     ${X(760, 360)}${X(180, 640, 0.7)}${X(820, 880, 0.8)}
     <div class="cover-photo zoomin" style="${d(sc, 0)}">${media(sc.media, 'bw')}<div class="halftone"></div></div>
-    ${sc.stamp ? `<div class="stamp" style="${d(sc, sc.stamp_at ?? 1.0)}${sc.stamp_y ? `;top:${sc.stamp_y}px` : ''}"><span>${esc(sc.stamp)}</span>
+    ${sc.stamp ? `<div class="stamp" style="${d(sc, sc.stamp_at ?? 1.0)}${sc.stamp_y ? `;top:${sc.stamp_y}px` : ''}"><span${sc.stamp_size ? ` style="font-size:${sc.stamp_size}px"` : ''}>${esc(sc.stamp)}</span>
       <svg viewBox="0 0 1000 200" preserveAspectRatio="none"><ellipse cx="500" cy="100" rx="490" ry="80" pathLength="1" style="${d(sc, (sc.stamp_at ?? 1.0) + 0.1)}"/></svg></div>` : ''}`,
 
   serif: (sc) => `
@@ -83,7 +83,7 @@ const SCENE = {
     ${X(820, 300)}${X(700, 520, 0.6)}
     ${sc.media ? `<div class="serif-media rise-big" style="${d(sc, 0.3)}">${media(sc.media, 'bw')}</div>` : ''}
     ${sc.polaroid ? `<div class="mini-polaroid drop" style="${d(sc, 0.8)}">${media(sc.polaroid, 'bw')}<span>${esc(sc.polaroid_label || '')}</span></div>` : ''}
-    ${(sc.tags || []).map((tg, k) => `<div class="redtag drop" style="top:${720 + k * 140}px;left:${520 - k * 60}px;--rot:${k % 2 ? 4 : -3}deg;${d(sc, tg.at ?? 1.2 + k * 0.6)}">${esc(tg.text ?? tg)}</div>`).join('')}`,
+    ${(sc.tags || []).map((tg, k) => `<div class="redtag drop" style="top:${720 + k * 130}px;right:${60 + (k % 2) * 70}px;--rot:${k % 2 ? 4 : -3}deg;${d(sc, tg.at ?? 1.2 + k * 0.6)}">${esc(tg.text ?? tg)}</div>`).join('')}`,
 
   polaroid: (sc) => `
     ${floaters(sc)}
@@ -192,7 +192,7 @@ img.bw,video.bw{filter:grayscale(1) contrast(1.15) brightness(.95)}
 .mini-polaroid{position:absolute;left:60px;top:600px;width:240px;height:290px;background:#fff;padding:14px 14px 50px;box-shadow:0 18px 40px rgba(0,0,0,.28)}
 .mini-polaroid::before{content:"";position:absolute;top:-10px;left:104px;width:22px;height:22px;border-radius:50%;background:var(--red);box-shadow:0 3px 6px rgba(0,0,0,.4)}
 .mini-polaroid span{position:absolute;bottom:14px;left:16px;font:500 16px Mono;letter-spacing:.1em}
-.redtag{position:absolute;background:var(--red);color:#fff;font:900 56px/1 Serif;padding:12px 22px;box-shadow:0 10px 24px rgba(0,0,0,.25)}
+.redtag{position:absolute;white-space:nowrap;background:var(--red);color:#fff;font:900 56px/1 Serif;padding:12px 22px;box-shadow:0 10px 24px rgba(0,0,0,.25)}
 /* polaroid */
 .stack{position:absolute;top:150px;left:56px;right:56px;z-index:3}
 .kick{font:500 30px Mono;letter-spacing:.12em;color:var(--ink);margin:10px 0 4px;display:flex;align-items:center;gap:12px}

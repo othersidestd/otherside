@@ -80,3 +80,11 @@ Media bernama `*.color.*` (misalnya `bom.color.png`) tetap berwarna, karena di s
 - Musik: `audio.music` menunjuk ke file di `assets/licensed/`, `music_db` −20 (otomatis turun di bawah VO, fade in 1 detik dan fade out 2 detik).
 - SFX panjang dipotong dengan `"dur"` di entri `sfx` (ada fade out 0,4 detik).
 - Host `cms-artifacts.artlist.io` sudah diizinkan di environment cloud "otherside".
+
+## Alur cepat per video (paket .rar berisi VO + naskah)
+
+1. Ekstrak .rar (RAR5) dengan `node-unrar-js` (7z Debian tidak bisa RAR5). Salin VO ke `<workdir>/vo.mp3` dan naskah ke `<workdir>/script.txt`.
+2. Buat `projects/<slug>/props.mjs` (ilustrasi, pakai `tools/editorial/props_lib.mjs`) dan `projects/<slug>/build.py` (scene, pakai `tools/editorial/build_lib.py`). Contoh lengkap: `projects/silent-parenting/`, `duck-syndrome/`, `small-minded/`, `never-shrink/`.
+   - `Timeline(vo, script)` menghitung timing tiap kata otomatis (DP: potongan bicara dari silencedetect dicocokkan ke tanda baca; selisih ≤0,06 detik dari penyelarasan manual).
+   - `cut_before("kata")` = titik potong scene di tengah jeda sebelum kata itu. `at("kata", setelah_detik)` = waktu kata diucapkan, dipakai untuk `at` elemen dan `sfx.t` (detik absolut; `build()` mengubahnya jadi relatif scene).
+3. `node props.mjs <workdir>`, `python3 build.py <workdir>`, render `--preview`, cek contact sheet (judul serif ≤ ~8 huruf di 230 px; lebih panjang pakai `title_size`), lalu render final.
