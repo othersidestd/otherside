@@ -9,6 +9,8 @@ Referensi: video "Bebas Utang dari Konten" (40 detik, 9:16). Render: `node tools
 
 ## DNA gaya (jangan dilanggar)
 
+- **Tema**: niche dark psychology/psikologi pakai `"theme": "dark"` di project.json. Latar tinta hitam `#0D0D0D`, teks tulang `#ECEBE6`, merah tetap sama. Polaroid dan kartu putih tetap putih sebagai "cetakan arsip". Ilustrasi cutout untuk tema gelap: siluet abu-abu menengah (bukan hitam), tanpa lapisan grain di area transparan.
+
 - **Palet**: kertas `#EDEDEA` (vignette dan grain halus), tinta `#121212`, merah `#FA381E`. Tidak ada warna lain. Semua foto/video hitam-putih kontras tinggi.
 - **Tipografi**:
   - Serif Playfair Display Black untuk judul emosional/masa lalu (cover, "DULU,").

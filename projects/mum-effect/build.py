@@ -107,7 +107,7 @@ for i, sc in enumerate(scenes):
     sc["dur"] = round(CUTS[i + 1] - CUTS[i], 3)
     sc["sub_words"] = [[w, round(tm - CUTS[i], 3)] for w, tm in WORDS if CUTS[i] <= tm < CUTS[i + 1]]
 
-proj = {"series": "DARK PSYCHOLOGY / 2026", "output": "mum_effect.mp4",
+proj = {"theme": "dark", "series": "DARK PSYCHOLOGY / 2026", "output": "mum_effect.mp4",
         "audio": {"voice": "vo.mp3", "music": "/home/user/otherside/assets/licensed/bed_the_unknown.wav", "music_db": -20},
         "archive": ["bomb.color.png", "people.color.png", "envelope.color.png", "sugar.png", "flames.color.png"],
         "scenes": scenes}

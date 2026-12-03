@@ -114,6 +114,22 @@ const sceneHTML = scenes.map((sc) => `
     <header><span class="hl-l">N°${sc.n} — ${esc(sc.chapter || '')}</span><span>${esc(P.series || '')}</span></header>
   </section>`).join('');
 
+// "theme": "dark" (dark-psychology niche): ink-black paper, bone text, same red. Polaroids stay white = archive prints.
+const DARK = `
+:root{--paper:#0D0D0D;--ink:#ECEBE6}
+.scene{background:radial-gradient(120% 80% at 50% 42%,#1d1d1c 0%,#0d0d0d 55%,#040404 100%)}
+.scene::after{mix-blend-mode:screen;opacity:.16}
+header{color:#8f8f8a;border-bottom-color:#2a2a28}
+.scatter{color:#fff;opacity:.07}
+.cover-photo,.serif-media{background:radial-gradient(55% 45% at 50% 72%,rgba(255,255,255,.09),transparent 70%)}
+.cover-photo img,.serif-media img{filter:drop-shadow(0 0 1.5px rgba(255,255,255,.5)) drop-shadow(0 0 40px rgba(255,255,255,.07))}
+.halftone{opacity:.18}
+.card-black{background:#1b1b1a;box-shadow:0 30px 60px rgba(0,0,0,.7),inset 0 0 0 1px #2e2e2c}
+.fl-k{background-color:#1e1e1d}.fl-w{background-color:#3a3a38}
+.fl,.polaroid,.mini-polaroid,.redtag{box-shadow:0 30px 70px rgba(0,0,0,.75)}
+#sub{background:#161615;color:#ECEBE6;box-shadow:0 8px 24px rgba(0,0,0,.6),inset 0 0 0 1px #2a2a28}
+#sub .fut{color:#5c5c58}
+.card-white{color:#121212}`;
 const F = (f) => pathToFileURL(join(HERE, 'fonts', f)).href;
 const html = `<!doctype html><html><head><meta charset="utf-8"><style>
 @font-face{font-family:Serif;font-weight:900;src:url(${F('playfair-display-latin-900-normal.woff2')})}
@@ -212,7 +228,7 @@ img.bw,video.bw{filter:grayscale(1) contrast(1.15) brightness(.95)}
 #sub{position:absolute;left:50%;top:1610px;transform:translateX(-50%);background:#fff;padding:14px 28px;
   font:700 46px Ui;color:var(--ink);white-space:nowrap;box-shadow:0 8px 24px rgba(0,0,0,.12);display:none;z-index:9}
 #sub .fut{color:#a8a8a4}#sub .now{color:var(--red)}
-</style></head><body>${sceneHTML}<div id="sub"></div></body></html>`;
+${P.theme === 'dark' ? DARK : ''}</style></head><body>${sceneHTML}<div id="sub"></div></body></html>`;
 
 // ---------- render ----------
 const tmp = mkdtempSync(join(tmpdir(), 'editorial-'));

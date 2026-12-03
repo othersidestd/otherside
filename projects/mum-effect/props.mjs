@@ -14,12 +14,12 @@ const bust = (x, y, s = 1, fill = 'url(#body)') => `<g transform="translate(${x}
   <path d="M-40 -120 L40 -120 L48 -70 L-48 -70Z" fill="${fill}"/>
   <path d="M-185 140 C-185 -20 -110 -82 0 -82 C110 -82 185 -20 185 140Z" fill="${fill}"/></g>`;
 const defs = `<defs>${grain}
-  <linearGradient id="body" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4a4a48"/><stop offset=".55" stop-color="#1c1c1b"/><stop offset="1" stop-color="#0c0c0c"/></linearGradient>
+  <linearGradient id="body" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#77756f"/><stop offset=".55" stop-color="#35342f"/><stop offset="1" stop-color="#1a1a18"/></linearGradient>
   <radialGradient id="spot" cx=".5" cy=".38" r=".75"><stop offset="0" stop-color="#8a8a86"/><stop offset=".55" stop-color="#2b2b2a"/><stop offset="1" stop-color="#0b0b0b"/></radialGradient>
   <radialGradient id="ball" cx=".35" cy=".32" r=".8"><stop offset="0" stop-color="#9a9a96"/><stop offset=".25" stop-color="#3a3a39"/><stop offset="1" stop-color="#050505"/></radialGradient>
   <linearGradient id="fl" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#fff6e8"/><stop offset=".35" stop-color="${RED}"/><stop offset="1" stop-color="#3a0a04" stop-opacity="0"/></linearGradient>
 </defs>`;
-const svg = (w, h, body, bg = '') => `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}">${defs}${bg}${body}<rect width="${w}" height="${h}" filter="url(#g)" opacity=".9" style="mix-blend-mode:overlay"/></svg>`;
+const svg = (w, h, body, bg = '') => `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}">${defs}${bg}${body}${bg ? `<rect width="${w}" height="${h}" filter="url(#g)" opacity=".9" style="mix-blend-mode:overlay"/>` : ''}</svg>`; // grain only on photo-style props: on transparent cutouts it leaves a gray box
 const photoBg = (w, h) => `<rect width="${w}" height="${h}" fill="url(#spot)"/>`;
 
 const P = {
