@@ -292,7 +292,7 @@ const autoSfx = P.auto_sfx === false ? [] : scenes.flatMap((sc) => [
     ...(sc.tags || []).map((tg, k) => ({ t: sc.start + (tg.at ?? 1.2 + k * 0.6), name: 'pop', gain_db: -12 }))] : []),
   ...(sc.type === 'polaroid' ? [{ t: sc.start + 0.15, name: 'camera_flash', gain_db: -14 },
     ...(sc.lines || []).flatMap((ln, k) => ln.hr ? [{ t: sc.start + (ln.at ?? 0.1 + k * 0.45), name: 'pop', gain_db: -12 }] : [])] : []),
-  ...(sc.type === 'cards' ? (sc.cards || []).map((c, k) => ({ t: sc.start + (c.at ?? 0.1 + k * 0.55), name: 'page_flip', gain_db: -14 })) : []),
+  ...(sc.type === 'cards' ? (sc.cards || []).map((c, k) => ({ t: sc.start + (c.at ?? 0.1 + k * 0.55), name: 'page_flip', gain_db: -10 })) : []),
 ]);
 const sfx = [...autoSfx, ...scenes.flatMap((sc) => (sc.sfx || []).map((s) => ({ ...s, t: sc.start + s.t })))];
 const bus = [];
@@ -301,14 +301,14 @@ for (const s of sfx) {
   const lic = join(LICENSED, `${s.name}.wav`);
   inputs.push('-i', existsSync(lic) ? lic : join(SFX, `${s.name}.wav`));
   const trim = s.dur ? `atrim=0:${s.dur},afade=t=out:st=${Math.max(0, s.dur - 0.4)}:d=0.4,` : '';
-  parts.push(`[${n}:a]${trim}volume=${(s.gain_db ?? -18) + (A.sfx_db ?? 0)}dB,${fmt},adelay=${ms}|${ms}[x${n}]`);
+  parts.push(`[${n}:a]${trim}volume=${(s.gain_db ?? -18) + (A.sfx_db ?? 6)}dB,${fmt},adelay=${ms}|${ms}[x${n}]`);
   bus.push(`[x${n}]`); n++;
 }
-const ceiling = Math.pow(10, (A.sfx_ceiling_db ?? -14) / 20).toFixed(3);
+const ceiling = Math.pow(10, (A.sfx_ceiling_db ?? -4) / 20).toFixed(3);
 if (bus.length) {
   parts.push(`${bus.join('')}amix=inputs=${bus.length}:normalize=0:duration=longest[sfxraw]`);
   parts.push(A.voice
-    ? `[sfxraw][key2]sidechaincompress=threshold=0.02:ratio=10:attack=5:release=350,alimiter=limit=${ceiling}:level=false[sfx]`
+    ? `[sfxraw][key2]sidechaincompress=threshold=0.08:ratio=2.5:attack=5:release=250,alimiter=limit=${ceiling}:level=false[sfx]`
     : `[sfxraw]alimiter=limit=${ceiling}:level=false[sfx]`);
   mix.push('[sfx]');
 } else if (A.voice) parts.push('[key2]anullsink');

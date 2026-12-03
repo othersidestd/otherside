@@ -76,7 +76,7 @@ scenes = [
     {"type": "polaroid", "chapter": "TIME BOMB", "media": "bomb.color.png", "caption": "EXHIBIT / 2026 — 03", "label": "WARNING",
      "lines": [{"k": "YOU THINK YOU'RE", "at": rel("think", 2)}, {"h": "BEING POLITE", "at": rel("polite", 2, .25)},
                {"k": "BUT YOU'RE CREATING", "at": rel("but", 2)}, {"hr": "A TIME BOMB.", "at": rel("ticking", 2, .2)}],
-     "sfx": [{"t": rel("ticking", 2, 0), "name": "counting", "gain_db": -24}]},
+     "sfx": [{"t": rel("ticking", 2, 0), "name": "counting", "gain_db": -12}]},
     {"type": "serif", "chapter": "THE THEATER", "title": "SMOKE,", "subtitle": "IN A *CROWDED* THEATER",
      "scatter": ["SHH", "?", "QUIET", "MOVIE", "…"], "media": "theater.png",
      "tags": [{"text": "STAY QUIET", "at": rel("staying", 3)}, {"text": "DON'T RUIN THE MOVIE", "at": rel("ruin", 3)}]},
