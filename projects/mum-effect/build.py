@@ -83,7 +83,7 @@ scenes = [
     {"type": "polaroid", "chapter": "TOO LATE", "media": "flames.color.png", "caption": "EXHIBIT / 2026 — 05", "label": "ESCAPE",
      "lines": [{"k": "BY THE TIME EVERYONE SEES", "at": rel("by", 4)}, {"h": "THE FLAMES,", "at": rel("flames", 4, .25)},
                {"hr": "IT'S TOO LATE.", "at": rel("late", 4, .25)}],
-     "sfx": [{"t": rel("late", 4, 0), "name": "low_hit", "gain_db": -18}]},
+     "sfx": [{"t": rel("flames", 4, 0.3), "name": "fire_ignite", "gain_db": -12, "dur": 2.5}, {"t": rel("late", 4, 0), "name": "low_hit", "gain_db": -18}]},
     {"type": "cards", "chapter": "REAL CARE",
      "cards": [{"style": "black", "text": "REAL CARE", "at": rel("real", 5)},
                {"style": "red", "text": "≠", "big": True, "meta": "ISN'T", "at": rel("isn", 5)},
@@ -108,7 +108,7 @@ for i, sc in enumerate(scenes):
     sc["sub_words"] = [[w, round(tm - CUTS[i], 3)] for w, tm in WORDS if CUTS[i] <= tm < CUTS[i + 1]]
 
 proj = {"series": "DARK PSYCHOLOGY / 2026", "output": "mum_effect.mp4",
-        "audio": {"voice": "vo.mp3", "music": "bed.wav", "music_db": -20},
+        "audio": {"voice": "vo.mp3", "music": "/home/user/otherside/assets/licensed/bed_the_unknown.wav", "music_db": -20},
         "archive": ["bomb.color.png", "people.color.png", "envelope.color.png", "sugar.png", "flames.color.png"],
         "scenes": scenes}
 (HERE / "project.json").write_text(json.dumps(proj, indent=2, ensure_ascii=False))

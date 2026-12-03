@@ -11,6 +11,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 const { chromium } = createRequire(import.meta.url)('playwright'); // CJS require sees the global install
 const HERE = dirname(fileURLToPath(import.meta.url));
 const SFX = resolve(HERE, '../../assets/sfx');
+const LICENSED = resolve(HERE, '../../assets/licensed'); // Artlist files (git-ignored) win over the synthesized kit
 const [projPath, flag] = process.argv.slice(2);
 const P = JSON.parse(readFileSync(projPath, 'utf8'));
 const BASE = dirname(resolve(projPath));
@@ -280,7 +281,7 @@ const fmt = 'aresample=48000,aformat=channel_layouts=stereo';
 if (A.voice) { inputs.push('-i', resolve(BASE, A.voice)); parts.push(`[${n}:a]${fmt},asplit=3[vo][key][key2]`); mix.push('[vo]'); n++; }
 if (A.music) {
   inputs.push('-stream_loop', '-1', '-i', resolve(BASE, A.music));
-  parts.push(`[${n}:a]${fmt},volume=${A.music_db ?? -18}dB,atrim=0:${TOTAL}${A.voice ? '[mu];[mu][key]sidechaincompress=threshold=0.05:ratio=6:attack=20:release=300[mus]' : '[mus]'}`);
+  parts.push(`[${n}:a]${fmt},volume=${A.music_db ?? -18}dB,atrim=0:${TOTAL},afade=t=in:d=1,afade=t=out:st=${Math.max(0, TOTAL - 2)}:d=2${A.voice ? '[mu];[mu][key]sidechaincompress=threshold=0.05:ratio=6:attack=20:release=300[mus]' : '[mus]'}`);
   mix.push('[mus]'); n++;
 } else if (A.voice) parts.push('[key]anullsink');
 // SFX stay a garnish: quiet defaults, ducked hard while the VO talks, and a hard ceiling on the whole SFX bus.
@@ -297,8 +298,10 @@ const sfx = [...autoSfx, ...scenes.flatMap((sc) => (sc.sfx || []).map((s) => ({ 
 const bus = [];
 for (const s of sfx) {
   const ms = Math.max(0, Math.round(s.t * 1000));
-  inputs.push('-i', join(SFX, `${s.name}.wav`));
-  parts.push(`[${n}:a]volume=${(s.gain_db ?? -18) + (A.sfx_db ?? 0)}dB,${fmt},adelay=${ms}|${ms}[x${n}]`);
+  const lic = join(LICENSED, `${s.name}.wav`);
+  inputs.push('-i', existsSync(lic) ? lic : join(SFX, `${s.name}.wav`));
+  const trim = s.dur ? `atrim=0:${s.dur},afade=t=out:st=${Math.max(0, s.dur - 0.4)}:d=0.4,` : '';
+  parts.push(`[${n}:a]${trim}volume=${(s.gain_db ?? -18) + (A.sfx_db ?? 0)}dB,${fmt},adelay=${ms}|${ms}[x${n}]`);
   bus.push(`[x${n}]`); n++;
 }
 const ceiling = Math.pow(10, (A.sfx_ceiling_db ?? -14) / 20).toFixed(3);

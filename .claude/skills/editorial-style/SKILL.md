@@ -69,3 +69,12 @@ Media bernama `*.color.*` (misalnya `bom.color.png`) tetap berwarna, karena di s
 3. Kalau ada VO, jalankan `ffmpeg -af silencedetect=n=-35dB:d=0.18` untuk mencari jeda, cocokkan tiap potongan bicara dengan kalimat/klausa naskah, lalu bagi waktu kata menurut panjangnya (lihat `projects/mum-effect/build.py`). Potong scene di tengah jeda, dan atur `at` tiap elemen ke waktu kata kuncinya diucapkan.
 4. Render `--preview`, cek frame (subtitle tidak menutupi wajah atau teks, tidak ada teks terpotong), lalu render final.
 5. QC dengan Kinocut (`video_info`, cek loudness), lalu minta user review sebelum upload.
+
+## SFX dan musik dari Artlist (konektor Artlist aktif)
+
+- Cari dengan `search_sfx` / `search_music` (untuk niche psikologi: dark ambient, minimal, 60–80 BPM, instrumental), lalu `download_track` dengan format wav. **Setiap download memotong kuota harian user**, jadi download hanya yang dipakai.
+- Simpan di `assets/licensed/` (di-ignore git karena lisensi Artlist melarang distribusi ulang) dengan nama kit: `pop.wav`, `camera_flash.wav`, `page_flip.wav`, `low_hit.wav`, `counting.wav`, `fire_ignite.wav`, dan seterusnya. Renderer memakai file di sana lebih dulu, dan kalau tidak ada, memakai kit sintetis di `assets/sfx/`.
+- Normalisasi puncak tiap SFX ke −1 dBFS setelah download, karena level file Artlist berbeda-beda.
+- Musik: `audio.music` menunjuk ke file di `assets/licensed/`, `music_db` −20 (otomatis turun di bawah VO, fade in 1 detik dan fade out 2 detik).
+- SFX panjang dipotong dengan `"dur"` di entri `sfx` (ada fade out 0,4 detik).
+- Host `cms-artifacts.artlist.io` sudah diizinkan di environment cloud "otherside".
